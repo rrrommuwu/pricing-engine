@@ -124,7 +124,7 @@ Each observation is a product in a context (unit cost, competitor price, custome
 
 ## Limitations and honest scope
 
-This is an offline benchmark on synthetic data, so anyone can reproduce it without proprietary datasets. The specific uplift depends on the market regime (how good the historical policy was, how much price variation exists to learn from), which is why the oracle ceiling and captured fraction are reported alongside the headline. Real dynamic pricing also needs online experimentation or causal identification to estimate elasticities without bias, guardrails against feedback loops, and business constraints (inventory, price-change limits, fairness). TTo run on real data, replace the generator in `data.py` with a loader producing the same context, price, and demand arrays; the model, optimizer, registry, and API are unchanged.
+This is an offline benchmark on synthetic data, so anyone can reproduce it without proprietary datasets. The specific uplift depends on the market regime (how good the historical policy was, how much price variation exists to learn from), which is why the oracle ceiling and captured fraction are reported alongside the headline. Real dynamic pricing also needs online experimentation or causal identification to estimate elasticities without bias, guardrails against feedback loops, and business constraints (inventory, price-change limits, fairness). To run on real data, replace the generator in `data.py` with a loader producing the same context, price, and demand arrays; the model, optimizer, registry, and API are unchanged.
 
 ## License
 
