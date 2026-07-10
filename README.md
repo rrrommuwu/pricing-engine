@@ -9,7 +9,7 @@
 ![api](https://img.shields.io/badge/serving-FastAPI-009485)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
-## What this shows (10-second read)
+## What this shows 
 
 - **A real pricing system, not a regressor:** an XGBoost demand model, a profit optimizer on top of it, a model registry with promotion, and an HTTP serving layer, all runnable end to end.
 - **A ~22% profit uplift that is honestly measured.** The optimized policy is scored against the true demand function, not the model's own optimistic predictions, and it captures **89% of the oracle ceiling** (the best any policy could do with perfect information).
@@ -32,7 +32,7 @@ Held-out test set of 4000 contexts, evaluated against true demand, seed 11:
 
 Reproduce with `python eval/run_eval.py` (about 3 seconds).
 
-**How to read these honestly.** The headline is a profit uplift, not a revenue uplift, because unconstrained revenue maximization is degenerate under elastic demand (it drives price to the floor); profit is the objective real pricing systems optimize. The 22.9% is what the model-based policy earns *against the true demand function*, so it already accounts for the model being imperfect. The two numbers that make it trustworthy are the **oracle ceiling** (25.7%, the most any policy could achieve here) and the **captured fraction** (89%): they show the optimizer is close to the best achievable, not just better than a weak baseline. The baseline itself is competitive, a blend of cost-plus and competitor matching, not a strawman. See [ADR 002](docs/adr-002-noncircular-evaluation.md).
+The headline is a profit uplift, not a revenue uplift, because unconstrained revenue maximization is degenerate under elastic demand (it drives price to the floor); profit is the objective real pricing systems optimize. The 22.9% is what the model-based policy earns *against the true demand function*, so it already accounts for the model being imperfect. The two numbers that make it trustworthy are the **oracle ceiling** (25.7%, the most any policy could achieve here) and the **captured fraction** (89%): they show the optimizer is close to the best achievable, not just better than a weak baseline. The baseline itself is competitive, a blend of cost-plus and competitor matching, not a strawman. See [ADR 002](docs/adr-002-noncircular-evaluation.md).
 
 ## Why evaluation is the hard part
 
@@ -124,7 +124,7 @@ Each observation is a product in a context (unit cost, competitor price, custome
 
 ## Limitations and honest scope
 
-This is an offline benchmark on synthetic data, so anyone can reproduce it without proprietary datasets. The specific uplift depends on the market regime (how good the historical policy was, how much price variation exists to learn from), which is why the oracle ceiling and captured fraction are reported alongside the headline. Real dynamic pricing also needs online experimentation or causal identification to estimate elasticities without bias, guardrails against feedback loops, and business constraints (inventory, price-change limits, fairness). The resume project this maps to cites a 22% improvement on production data; the synthetic benchmark here lands at the same figure and is fully reproducible, which is the honest way to substantiate it publicly. To run on real data, replace the generator in `data.py` with a loader producing the same context, price, and demand arrays; the model, optimizer, registry, and API are unchanged.
+This is an offline benchmark on synthetic data, so anyone can reproduce it without proprietary datasets. The specific uplift depends on the market regime (how good the historical policy was, how much price variation exists to learn from), which is why the oracle ceiling and captured fraction are reported alongside the headline. Real dynamic pricing also needs online experimentation or causal identification to estimate elasticities without bias, guardrails against feedback loops, and business constraints (inventory, price-change limits, fairness). TTo run on real data, replace the generator in `data.py` with a loader producing the same context, price, and demand arrays; the model, optimizer, registry, and API are unchanged.
 
 ## License
 
